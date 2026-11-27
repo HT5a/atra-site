@@ -132,15 +132,13 @@ section{position:relative}
 .lcol>div:last-child .stitle{font-size:min(clamp(34px,3.4vw,50px),11cqw)}
 @media (min-width:1200px){.lcol>div:last-child .label{white-space:nowrap}}
 .lcol{display:grid;grid-template-columns:128px minmax(0,1fr);gap:28px;align-items:center}
-.vwin{height:min(560px,72vh);overflow:hidden;position:relative;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.vwin{height:min(420px,60vh);overflow:hidden;position:relative;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
 .vrail{position:absolute;left:0;right:0;top:0}
-.vs{position:relative;height:250px;opacity:.28;transition:opacity .5s}
+.vs{position:relative;height:74px;opacity:.28;transition:opacity .5s}
 .vs.on{opacity:1}
 .vchev{height:84px;display:flex;align-items:center;justify-content:center;background:var(--c);clip-path:polygon(0 0,50% 16px,100% 0,100% calc(100% - 16px),50% 100%,0 calc(100% - 16px))}
 .vs:first-child .vchev{clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),50% 100%,0 calc(100% - 16px))}
 .vchev h3{color:#fff;margin:0;font-size:20px}
-.vs p{font-size:13px;line-height:1.5;color:var(--ink2);margin:8px 0 0 4px;opacity:0;transition:opacity .4s}
-.vs.on p{opacity:1}
 
 .pin{height:100vh;display:flex;align-items:center}
 .agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(32px,3.4vw,48px);align-items:center;width:100%}
@@ -215,7 +213,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 @media (max-width:900px){
   .lcol{grid-template-columns:1fr}
-  .vwin{height:auto;-webkit-mask:none;mask:none}.vrail{position:static}.vs{height:auto;margin-bottom:24px;opacity:1}.vs p{opacity:1}
+  .vwin{height:auto;-webkit-mask:none;mask:none}.vrail{position:static}.vs{height:74px;opacity:1}.vs p{opacity:1}
   .nav a.t,.dots{display:none}
   .sgrid,.agrid,.hgrid,.tgrid,.fgrid{grid-template-columns:1fr}
   .how3{grid-template-columns:1fr;gap:70px}.chev{margin-right:0}
@@ -270,7 +268,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section id="answers" data-name="Four answers"><div class="pin" id="pin"><div class="wrap" style="width:100%"><div class="agrid">
  <div class="lcol">
-  <div class="vwin" id="vwin"><div class="vrail" id="vrail"><div class="vs on" style="--c:var(--cyan)"><div class="vchev"><h3>Find</h3></div><p>Atra watches your tools and surfaces the work and changes you'd otherwise miss.</p></div><div class="vs" style="--c:var(--blue)"><div class="vchev"><h3>Connect</h3></div><p>The PR, the ticket, the thread and the logs that belong together become one work.</p></div><div class="vs" style="--c:var(--violet)"><div class="vchev"><h3>Verify</h3></div><p>What's confirmed, what's still open and what needs your judgement stay clearly apart.</p></div></div></div>
+  <div class="vwin" id="vwin"><div class="vrail" id="vrail"><div class="vs on" style="--c:var(--cyan)"><div class="vchev"><h3>Find</h3></div></div><div class="vs" style="--c:var(--blue)"><div class="vchev"><h3>Connect</h3></div></div><div class="vs" style="--c:var(--violet)"><div class="vchev"><h3>Verify</h3></div></div></div></div>
   <div>
    <p class="label">One work, four answers</p>
    <div class="big" aria-hidden="true"><span id="bigcol"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span></span></div>
@@ -391,7 +389,7 @@ const bars=[...document.querySelectorAll('#prog i')];const vs=[...document.query
 let stepK=-2;
 function setStep(k){if(k===stepK)return;stepK=k;const j=Math.max(0,k);
   gsap.to('#bigcol',{yPercent:-20*j,duration:reduce?0:.6,ease:'expo.out',overwrite:true});
-  const ph=PH[j],W=$('vwin').clientHeight;if(desktop)gsap.to('#vrail',{y:W/2-125-250*ph,duration:reduce?0:.8,ease:'expo.out',overwrite:true});
+  const ph=PH[j],W=$('vwin').clientHeight;if(desktop)gsap.to('#vrail',{y:W/2-42-74*ph,duration:reduce?0:.8,ease:'expo.out',overwrite:true});
   bars.forEach((b,i)=>b.classList.toggle('on',i<=j));$('stitle').textContent=steps[j][0];$('sdesc').textContent=steps[j][1];vs.forEach((b,i)=>b.classList.toggle('on',i===ph));
   const tap=$('tap'),d=reduce?0:1;gsap.killTweensOf(['#term',tap]);
   if(k===4){gsap.to(hl,{opacity:0,duration:.2});gsap.to('#term',{opacity:1,y:0,scale:1,duration:.8*d,ease:'expo.out'});return;}
@@ -405,7 +403,7 @@ if(desktop)ScrollTrigger.create({trigger:'#answers',start:'top top',end:'+=320%'
 else setStep(0);
 addEventListener('resize',()=>{const k=camK;camK=null;camTo(k,true);});
 gsap.set(rig,pose(-1));
-if(desktop)gsap.set('#vrail',{y:$('vwin').clientHeight/2-125});
+if(desktop)gsap.set('#vrail',{y:$('vwin').clientHeight/2-42});
 
 /* agent screen + video open up as they enter */
 if(!reduce){
