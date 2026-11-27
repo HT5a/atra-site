@@ -63,6 +63,10 @@ section{position:relative}
 .shot{max-width:1160px;margin:0 auto;border-radius:18px;overflow:hidden;background:#0b0e14;transform-origin:50% 0;box-shadow:0 50px 110px -30px rgba(16,24,45,.45),0 0 0 1px rgba(16,24,45,.08)}
 .works{display:flex;justify-content:center;align-items:center;gap:clamp(20px,3vw,44px);flex-wrap:wrap;padding:44px 0 clamp(90px,10vw,140px);color:var(--mute);font:500 15px var(--font)}
 .works b{font-weight:600;color:var(--ink2);font-size:17px}
+.works{overflow:hidden;justify-content:flex-start;flex-wrap:nowrap;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq{display:flex;align-items:center;gap:clamp(20px,3vw,44px);flex:none;padding-right:clamp(20px,3vw,44px);animation:mq 28s linear infinite;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq{animation:none}}
 
 /* 2 story: a Monday morning (pinned) */
 #story{background:var(--panel)}
@@ -93,7 +97,7 @@ section{position:relative}
 /* 3 how: find, connect, verify */
 #how{padding-block:clamp(110px,13vw,180px)}
 #how{padding:0}
-.hwpin{padding-block:clamp(110px,13vw,180px)}
+.hwpin{padding-block:clamp(110px,13vw,180px) 0}
 .hwgrid{margin-top:clamp(20px,3vw,36px)}
 .how3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding-top:96px}
 .hc{position:relative}
@@ -122,7 +126,22 @@ section{position:relative}
 .vr i{width:10px;height:10px;border-radius:50%}.vr b{font-weight:600}.vr span{color:var(--ink2)}
 
 /* 4 four answers (pinned camera) */
-#answers{border-top:1px solid var(--line)}
+#answers{}
+.vwin{height:min(560px,72vh);overflow:hidden;position:relative;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.vrail{position:absolute;left:0;right:0;top:0}
+.vs{position:relative;height:150px;padding-left:100px;opacity:.28;transition:opacity .5s}
+.vs.on{opacity:1}
+.vchev{height:92px;display:flex;align-items:center;padding-left:28px;background:var(--c);clip-path:polygon(0 0,50% 16px,100% 0,100% calc(100% - 16px),50% 100%,0 calc(100% - 16px))}
+.vs:first-child .vchev{clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),50% 100%,0 calc(100% - 16px))}
+.vchev h3{color:#fff;margin:0;font-size:clamp(24px,2.2vw,32px)}
+.vs p{font-size:16px;line-height:1.5;color:var(--ink2);margin:8px 0 0 4px;opacity:0;transition:opacity .4s}
+.vs.on p{opacity:1}
+.vpin{position:absolute;left:0;top:8px;width:76px;height:76px;border-radius:50% 0 50% 50%;rotate:45deg;background:#fff;box-shadow:0 8px 22px rgba(16,24,45,.14);display:flex;align-items:center;justify-content:center}
+.vpin>*{rotate:-45deg}
+.vpin small{position:absolute;top:15px;font:700 11px var(--font);letter-spacing:.08em;color:var(--ink)}
+.vpin b{font:700 28px var(--font);color:var(--c);margin-top:14px}
+.vs:last-child .vpin b{color:var(--ink)}
+
 .pin{height:100vh;display:flex;align-items:center}
 .agrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:clamp(32px,5vw,72px);align-items:center;width:100%}
 .big{font:600 clamp(96px,11vw,160px)/1 var(--font);color:var(--blue);letter-spacing:-.06em;height:1em;overflow:hidden;margin:20px 0 18px;font-variant-numeric:tabular-nums}
@@ -187,7 +206,7 @@ details p{margin-top:10px;max-width:640px}
 .chips span{font:500 15px var(--font);color:var(--mute);margin-right:6px}
 .chip{font:500 15px var(--font);border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--ink2);background:#fff;cursor:pointer}
 .chip[aria-pressed=true]{background:#EEF3FF;border-color:#BFD0FF;color:var(--blue)}
-form.wl{display:flex;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px;max-width:520px;margin:22px auto 0;background:#fff;box-shadow:0 10px 30px rgba(16,24,45,.06)}
+form.wl{display:flex;justify-content:center;margin:22px auto 0}
 form.wl input{flex:1;min-width:0;border:0;outline:0;font:400 17px var(--font);padding:0 20px;color:var(--ink);background:transparent}
 .done{display:none;margin-top:20px;font:600 18px var(--font);color:#1C8A4C}
 .sent .done{display:block}.sent form.wl,.sent .chips{display:none}
@@ -195,6 +214,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 @media (max-width:900px){
+  .vwin{height:auto;-webkit-mask:none;mask:none}.vrail{position:static}.vs{height:auto;margin-bottom:24px;opacity:1}.vs p{opacity:1}
   .nav a.t,.dots{display:none}
   .sgrid,.agrid,.hgrid,.tgrid,.fgrid{grid-template-columns:1fr}
   .how3{grid-template-columns:1fr;gap:70px}.chev{margin-right:0}
@@ -220,7 +240,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <p class="lead rv" id="lead">Atra reads your PRs, tickets, threads and CI, and turns each piece of work into one briefing you and your agent can act on.</p>
   <div class="heroact rv" id="heroact"><a class="btn lg" href="#cta">Get early access</a><a class="link" href="#peek">Watch the 40s tour</a></div>
   <div class="stage"><div class="shot rv" id="shot"><video id="heroVid" src="assets/demo.mp4" poster="assets/demo_poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Atra in use: each work is checked section by section, handed to Claude Code, its findings confirmed, then an Inbox signal is reviewed and added to a work"></video></div></div>
-  <div class="works rv"><span>Reads from</span><b>GitHub</b><b>Jira</b><b>Slack</b><b>Gmail</b><span>Hands off to</span><b>Claude Code</b></div>
+  <div class="works rv" aria-label="Reads from GitHub, Jira, Slack, Gmail. Hands off to Claude Code."><div class="mq" aria-hidden="true"><span>Reads from</span><b>GitHub</b><b>Jira</b><b>Slack</b><b>Gmail</b><span>Hands off to</span><b>Claude Code</b><span>Reads from</span><b>GitHub</b><b>Jira</b><b>Slack</b><b>Gmail</b><span>Hands off to</span><b>Claude Code</b><span>Reads from</span><b>GitHub</b><b>Jira</b><b>Slack</b><b>Gmail</b><span>Hands off to</span><b>Claude Code</b><span>Reads from</span><b>GitHub</b><b>Jira</b><b>Slack</b><b>Gmail</b><span>Hands off to</span><b>Claude Code</b></div></div>
 </div></section>
 
 <section id="story" data-name="Where time goes"><div class="spin" id="spin"><div class="wrap" style="width:100%"><div class="sgrid">
@@ -244,22 +264,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="how" data-name="How it works"><div class="hwpin" id="hwpin"><div class="wrap" style="width:100%">
   <p class="label">How it works</p>
   <h2 class="h2">You don't move your work to Atra.<br><span class="blue">Atra finds it where it already is.</span></h2>
-  <div class="hwgrid">
-   <div class="how3" id="how3">
-    <div class="hc on" style="--c:var(--cyan)"><div class="pin"><small>STEP</small><b>01</b></div><div class="chev"><h3>Find</h3></div><p>Atra watches your tools and surfaces the work and changes you'd otherwise miss.</p></div>
-    <div class="hc" style="--c:var(--blue)"><div class="pin"><small>STEP</small><b>02</b></div><div class="chev"><h3>Connect</h3></div><p>The PR, the ticket, the thread and the logs that belong together become one work.</p></div>
-    <div class="hc" style="--c:var(--violet)"><div class="pin"><small>STEP</small><b>03</b></div><div class="chev"><h3>Verify</h3></div><p>What's confirmed, what's still open and what needs your judgement stay clearly apart.</p></div>
-   </div>
-    </div>
 </div></div></section>
 
 <section id="answers" data-name="Four answers"><div class="pin" id="pin"><div class="wrap" style="width:100%"><div class="agrid">
   <div>
-   <p class="label">One work, four answers</p>
-   <div class="big" aria-hidden="true"><span id="bigcol"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span></span></div>
-   <h2 class="stitle" id="stitle">What's true</h2>
-   <p class="sdesc" id="sdesc">Facts from PRs, tickets and threads, each linked to its source.</p>
-   <div class="prog" id="prog"><i class="on"><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+   <div class="vwin" id="vwin"><div class="vrail" id="vrail"><div class="vs" style="--c:var(--cyan)"><div class="vpin"><small>STEP</small><b>01</b></div><div class="vchev"><h3>What's true</h3></div><p>Facts from PRs, tickets and threads, each linked to its source.</p></div><div class="vs" style="--c:var(--blue)"><div class="vpin"><small>STEP</small><b>02</b></div><div class="vchev"><h3>What's unknown</h3></div><p>What isn't verified yet stays visible, so nothing gets assumed.</p></div><div class="vs" style="--c:var(--indigo)"><div class="vpin"><small>STEP</small><b>03</b></div><div class="vchev"><h3>What to decide</h3></div><p>The call that needs you, and why it matters now.</p></div><div class="vs" style="--c:var(--violet)"><div class="vpin"><small>STEP</small><b>04</b></div><div class="vchev"><h3>What's next</h3></div><p>A ready step, or one click to hand it to your agent.</p></div><div class="vs" style="--c:var(--ink)"><div class="vpin"><small>STEP</small><b>05</b></div><div class="vchev"><h3>Review</h3></div><p>Findings come back to the work for you to confirm.</p></div></div></div>
   </div>
   <div class="cam" id="cam"><div class="rig" id="rig"><img src="assets/app_hi.jpg" alt="Atra work view with Current State, Unresolved, Decision Point and Next Action"><i class="hl" id="hl"></i><i class="tap" id="tap"></i></div><div class="term" id="term"><img src="assets/agent.jpg" alt="Claude Code working through the handed-off context and reporting back"></div></div>
  </div></div></div></section>
@@ -297,7 +306,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <p class="rv">We're onboarding teams in small batches.</p>
   <div class="signup rv">
    <div class="chips"><span>Your tools</span><button type="button" class="chip" aria-pressed="false">GitHub</button><button type="button" class="chip" aria-pressed="false">Jira</button><button type="button" class="chip" aria-pressed="false">Slack</button><button type="button" class="chip" aria-pressed="false">Gmail</button></div>
-   <form class="wl"><label class="sr" for="e2">Work email</label><input id="e2" type="email" placeholder="you@company.com" autocomplete="email"><button class="btn" type="submit">Get early access</button></form>
+   <form class="wl"><button class="btn" type="submit">Get early access</button></form>
    <p class="done" role="status">You're on the list. We'll be in touch.</p>
   </div>
 </div></section>
@@ -347,9 +356,7 @@ function story(k){if(k===sk)return;const from=sk<0?30:left[sk];sk=k;
 if(desktop&&!reduce)ScrollTrigger.create({trigger:'#story',start:'top top',end:'+=240%',pin:'#spin',onUpdate:s=>{if(storyDone)return;const k=Math.min(4,Math.floor(s.progress*5.2));if(k<sk)return;story(k);if(k===4)storyDone=true;}});
 else story(4);
 
-/* how it works: the three steps arrive left to right, once */
-const hcs=[...document.querySelectorAll('#how3 .hc')];hcs.forEach(c=>c.classList.add('on'));
-if(!reduce){gsap.set(hcs,{opacity:0,x:-40});ScrollTrigger.create({trigger:'#how3',start:'top 80%',once:true,onEnter:()=>gsap.to(hcs,{opacity:1,x:0,duration:.9,ease:'expo.out',stagger:.18})});}
+/* how it works heading reveal handled by .rv */
 
 /* four answers: pinned camera */
 const IW=1586,IH=992,R=[[1066,190,486,58],[1066,268,486,58],[1066,346,486,158],[1066,524,486,112]];
@@ -364,11 +371,11 @@ function camTo(k,instant){if(k===camK)return;const from=camK;camK=k;
   const [rx,ry,rw,rh]=R[k];gsap.set(hl,{opacity:0,left:(rx-6)/IW*100+'%',top:(ry-4)/IH*100+'%',width:(rw+12)/IW*100+'%',height:(rh+8)/IH*100+'%'});
   gsap.to(hl,{opacity:1,duration:.35,delay:instant||reduce?0:.6});}
 const steps=[["What's true","Facts from PRs, tickets and threads, each linked to its source."],["What's unknown","What isn't verified yet stays visible, so nothing gets assumed."],["What to decide","The call that needs you, and why it matters now."],["What's next","A ready step, or one click to hand it to your agent."],["Review","Findings come back to the work for you to confirm."]];
-const bars=[...document.querySelectorAll('#prog i')];
+const vs=[...document.querySelectorAll('#vrail .vs')];
 let stepK=-2;
 function setStep(k){if(k===stepK)return;stepK=k;const j=Math.max(0,k);
-  gsap.to('#bigcol',{yPercent:-20*j,duration:reduce?0:.6,ease:'expo.out',overwrite:true});
-  bars.forEach((b,i)=>b.classList.toggle('on',i<=j));$('stitle').textContent=steps[j][0];$('sdesc').textContent=steps[j][1];
+  const W=$('vwin').clientHeight;if(desktop)gsap.to('#vrail',{y:W/2-75-150*j,duration:reduce?0:.8,ease:'expo.out',overwrite:true});
+  vs.forEach((b,i)=>b.classList.toggle('on',i===j));
   const tap=$('tap'),d=reduce?0:1;gsap.killTweensOf(['#term',tap]);
   if(k===4){gsap.to(hl,{opacity:0,duration:.2});gsap.to('#term',{opacity:1,y:0,scale:1,duration:.8*d,ease:'expo.out'});return;}
   gsap.to('#term',{opacity:0,y:40,scale:.96,duration:.4*d});if(camK===3&&k===3)gsap.to(hl,{opacity:1,duration:.3});
@@ -392,8 +399,7 @@ const v=$('promo');new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true'));
 /* "Get early access" opens the Google Form (Japanese / English) in a new tab; a typed email is prefilled */
 const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSftLXShRkbsj0zU0GeqHZ0kwsOlM5Z71O2SajTT06RgFUvgGw/viewform';
-document.querySelectorAll('form.wl').forEach(f=>f.onsubmit=e=>{e.preventDefault();const m=f.querySelector('input').value.trim();
-  window.open(FORM_URL+(m?'?usp=pp_url&emailAddress='+encodeURIComponent(m):''),'_blank','noopener');});
+document.querySelectorAll('form.wl').forEach(f=>f.onsubmit=e=>{e.preventDefault();window.open(FORM_URL,'_blank','noopener');});
 
 /* pin positions must be measured after images and fonts load (the intro used to trigger this) */
 addEventListener('load',()=>{scrollTo(0,0);ScrollTrigger.refresh();});
