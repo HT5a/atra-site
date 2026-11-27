@@ -351,10 +351,18 @@ const gentle=spring(100,15),snap=spring(260,20);
 const lift=p=>{const a=.28,h=.12;return p<a?h*Math.pow(p/a,2.2):h+(1-h)*snap((p-a)/(1-a));};
 /* hero screen: lies almost flat, then stands up as you scroll, overshoots a touch and settles like a spring */
 if(!reduce){
-  const ent=gsap.timeline({scrollTrigger:{start:0,end:460,scrub:.35}});
-  ent.fromTo('#shot',{rotateX:72,scale:.84,boxShadow:'0 10px 20px -10px rgba(16,24,45,.2)'},{rotateX:0,scale:1,boxShadow:'0 60px 140px -30px rgba(16,24,45,.5)',ease:lift,duration:1},0)
-     .fromTo('#shot video',{scale:1.14,filter:'brightness(.5)'},{scale:1,filter:'brightness(1)',ease:lift,duration:1},0)
-     .fromTo('#floor',{opacity:.15,scaleX:.55},{opacity:1,scaleX:1,ease:gentle,duration:1},0);
+  /* time-based, not scrubbed: the motion is the same however fast you scroll. A small scroll starts it; going back to the top lays it down again. */
+  const FROM={rotateX:72,scale:.84,boxShadow:'0 10px 20px -10px rgba(16,24,45,.2)'},VFROM={scale:1.14,filter:'brightness(.5)'},FFROM={opacity:.15,scaleX:.55};
+  const ent=gsap.timeline({paused:true});
+  ent.fromTo('#shot',FROM,{rotateX:0,scale:1,boxShadow:'0 60px 140px -30px rgba(16,24,45,.5)',ease:lift,duration:1.5},0)
+     .fromTo('#shot video',VFROM,{scale:1,filter:'brightness(1)',ease:lift,duration:1.5},0)
+     .fromTo('#floor',FFROM,{opacity:1,scaleX:1,ease:gentle,duration:1.5},0);
+  let up=false,backTw=[];
+  ScrollTrigger.create({start:40,end:'max',
+    onEnter:()=>{if(up)return;up=true;backTw.forEach(t=>t.kill());backTw=[];/* continue from the current angle so a quick down-up-down never jumps */const f=(72-gsap.getProperty('#shot','rotateX'))/72;let p0=0;while(p0<.6&&lift(p0)<f)p0+=.005;ent.progress(p0).play();},
+    onLeaveBack:()=>{if(!up)return;up=false;ent.pause();const d=.7,e='power3.inOut';
+      backTw=[gsap.to('#shot',{...FROM,duration:d,ease:e}),gsap.to('#shot video',{...VFROM,duration:d,ease:e}),gsap.to('#floor',{...FFROM,duration:d,ease:e})];}});
+  if(scrollY>40){up=true;ent.progress(1);}
   /* once it faces you, it leans a few degrees toward the pointer, with spring-like follow-through */
   if(matchMedia('(hover:hover)').matches){
     const ry=gsap.quickTo('#shot','rotateY',{duration:1.1,ease:'elastic.out(1,.6)'}),rz=gsap.quickTo('#shot','z',{duration:1.1,ease:'power3.out'});
