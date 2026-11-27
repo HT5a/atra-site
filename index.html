@@ -57,7 +57,8 @@ section{position:relative}
 .lead{max-width:640px;margin:26px auto 0;font-size:clamp(18px,1.5vw,21px)}
 .heroact{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:34px}
 .link{font:600 16px var(--font);color:var(--ink);text-decoration:none;padding:14px 12px}.link:hover{color:var(--blue)}
-.stage{perspective:1100px;perspective-origin:50% 0;margin-top:64px}
+.stage{perspective:1100px;perspective-origin:50% 0;margin-top:64px;position:relative}
+.floor{position:absolute;left:50%;bottom:-46px;width:min(1040px,86%);height:70px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(16,24,45,.32),rgba(16,24,45,0) 70%);filter:blur(10px);pointer-events:none;z-index:-1}
 .shot video{display:block;width:100%;aspect-ratio:1586/992;object-fit:cover}
 .shot{position:relative}
 .shot{max-width:1160px;margin:0 auto;border-radius:18px;overflow:hidden;background:#0b0e14;transform-origin:50% 0;box-shadow:0 50px 110px -30px rgba(16,24,45,.45),0 0 0 1px rgba(16,24,45,.08)}
@@ -239,7 +240,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <h1 id="headline"><span class="line"><span class="li">Your agent can code.</span></span><span class="line blue"><span class="li">It just doesn't know what's going on.</span></span></h1>
   <p class="lead rv" id="lead">Atra reads your PRs, tickets, threads and CI, and turns each piece of work into one briefing you and your agent can act on.</p>
   <div class="heroact rv" id="heroact"><a class="btn lg" href="#cta">Get early access</a><a class="link" href="#peek">Watch the 40s tour</a></div>
-  <div class="stage"><div class="shot rv" id="shot"><video id="heroVid" src="assets/demo.mp4" poster="assets/demo_poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Atra in use: each work is checked section by section, handed to Claude Code, its findings confirmed, then an Inbox signal is reviewed and added to a work"></video></div></div>
+  <div class="stage"><div class="shot rv" id="shot"><video id="heroVid" src="assets/demo.mp4" poster="assets/demo_poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Atra in use: each work is checked section by section, handed to Claude Code, its findings confirmed, then an Inbox signal is reviewed and added to a work"></video></div><i class="floor" id="floor" aria-hidden="true"></i></div>
   <div class="works rv" aria-label="Reads from GitHub, Jira, Slack, Gmail. Hands off to Claude Code."><div class="mq" aria-hidden="true"><span>Reads from</span><b>GitHub</b><b>Jira</b><b>Slack</b><b>Gmail</b><span>Hands off to</span><b>Claude Code</b><span>Reads from</span><b>GitHub</b><b>Jira</b><b>Slack</b><b>Gmail</b><span>Hands off to</span><b>Claude Code</b><span>Reads from</span><b>GitHub</b><b>Jira</b><b>Slack</b><b>Gmail</b><span>Hands off to</span><b>Claude Code</b><span>Reads from</span><b>GitHub</b><b>Jira</b><b>Slack</b><b>Gmail</b><span>Hands off to</span><b>Claude Code</b></div></div>
 </div></section>
 
@@ -341,12 +342,23 @@ secs.forEach((s,i)=>ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 
 /* reveals */
 if(!reduce)ScrollTrigger.batch('.rv:not(#lead):not(#heroact):not(#shot)',{start:'top 88%',once:true,onEnter:els=>gsap.to(els,{opacity:1,y:0,duration:1,ease:'expo.out',stagger:.08})});
 
-/* hero shot flattens as you scroll */
-/* hero video starts almost edge-on and snaps to face you within the first scroll */
+/* Figma-style spring easing: the same damped-spring physics as Figma's "Gentle" (stiffness 100, damping 15, mass 1)
+   and "Bouncy" (stiffness 600, damping 15) presets, turned into an ease over the time the spring takes to settle. */
+function spring(k,c,m=1){const w0=Math.sqrt(k/m),z=c/(2*Math.sqrt(k*m)),wd=w0*Math.sqrt(1-z*z),T=6.9/(z*w0);
+  return p=>{if(p>=1)return 1;const t=p*T;return 1-Math.exp(-z*w0*t)*(Math.cos(wd*t)+(z*w0/wd)*Math.sin(wd*t));};}
+const gentle=spring(100,15),bouncy=spring(170,18);
+/* hero screen: lies almost flat, then stands up as you scroll, overshoots a touch and settles like a spring */
 if(!reduce){
-  const ent=gsap.timeline({scrollTrigger:{start:0,end:360,scrub:.3}});
-  ent.fromTo('#shot',{rotateX:78,scale:.82,boxShadow:'0 10px 20px -10px rgba(16,24,45,.2)'},{rotateX:0,scale:1,boxShadow:'0 60px 140px -30px rgba(16,24,45,.55)',ease:'power4.out',duration:1},0)
-     .fromTo('#shot video',{filter:'brightness(.45)'},{filter:'brightness(1)',ease:'power2.out',duration:.8},0);
+  const ent=gsap.timeline({scrollTrigger:{start:0,end:420,scrub:.8}});
+  ent.fromTo('#shot',{rotateX:72,scale:.84,boxShadow:'0 10px 20px -10px rgba(16,24,45,.2)'},{rotateX:0,scale:1,boxShadow:'0 60px 140px -30px rgba(16,24,45,.5)',ease:bouncy,duration:1},0)
+     .fromTo('#shot video',{scale:1.14,filter:'brightness(.5)'},{scale:1,filter:'brightness(1)',ease:gentle,duration:1},0)
+     .fromTo('#floor',{opacity:.15,scaleX:.55},{opacity:1,scaleX:1,ease:gentle,duration:1},0);
+  /* once it faces you, it leans a few degrees toward the pointer, with spring-like follow-through */
+  if(matchMedia('(hover:hover)').matches){
+    const ry=gsap.quickTo('#shot','rotateY',{duration:1.1,ease:'elastic.out(1,.6)'}),rz=gsap.quickTo('#shot','z',{duration:1.1,ease:'power3.out'});
+    const sh=$('shot');sh.addEventListener('pointermove',e=>{if(scrollY<300)return;const b=sh.getBoundingClientRect();const nx=(e.clientX-b.left)/b.width-.5;ry(nx*5);rz(20);});
+    sh.addEventListener('pointerleave',()=>{ry(0);rz(0);});
+  }
 }
 
 /* story: each task is taken off your plate in turn; your time only goes down (30 -> 22 -> 12 -> 7 -> 3) */
@@ -427,6 +439,7 @@ else{
   const h=gsap.timeline({delay:.2});
   h.to('#hero .li',{y:0,duration:1.3,ease:'expo.out',stagger:.14})
    .to(['#lead','#heroact'],{opacity:1,y:0,duration:1.1,ease:'expo.out',stagger:.1},.45)
-   .fromTo('#shot',{opacity:0,y:80,filter:'blur(14px)'},{opacity:1,y:0,filter:'blur(0px)',duration:1.6,ease:'expo.out',clearProps:'filter'},.6);
+   .fromTo('#shot',{opacity:0,y:140},{opacity:1,y:0,duration:1.5,ease:gentle},.55)
+   .fromTo('#floor',{opacity:0},{opacity:.15,duration:1.2,ease:'power2.out'},.8);
 }
 </script>
