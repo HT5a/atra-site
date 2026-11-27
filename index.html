@@ -346,12 +346,14 @@ if(!reduce)ScrollTrigger.batch('.rv:not(#lead):not(#heroact):not(#shot)',{start:
    and "Bouncy" (stiffness 600, damping 15) presets, turned into an ease over the time the spring takes to settle. */
 function spring(k,c,m=1){const w0=Math.sqrt(k/m),z=c/(2*Math.sqrt(k*m)),wd=w0*Math.sqrt(1-z*z),T=6.9/(z*w0);
   return p=>{if(p>=1)return 1;const t=p*T;return 1-Math.exp(-z*w0*t)*(Math.cos(wd*t)+(z*w0/wd)*Math.sin(wd*t));};}
-const gentle=spring(100,15),bouncy=spring(170,18);
+const gentle=spring(100,15),snap=spring(260,20);
+/* slow-fast-settle: the first quarter of the scroll barely lifts it (hold), then it snaps upright on a spring and lands with a small overshoot */
+const lift=p=>{const a=.28,h=.12;return p<a?h*Math.pow(p/a,2.2):h+(1-h)*snap((p-a)/(1-a));};
 /* hero screen: lies almost flat, then stands up as you scroll, overshoots a touch and settles like a spring */
 if(!reduce){
-  const ent=gsap.timeline({scrollTrigger:{start:0,end:420,scrub:.8}});
-  ent.fromTo('#shot',{rotateX:72,scale:.84,boxShadow:'0 10px 20px -10px rgba(16,24,45,.2)'},{rotateX:0,scale:1,boxShadow:'0 60px 140px -30px rgba(16,24,45,.5)',ease:bouncy,duration:1},0)
-     .fromTo('#shot video',{scale:1.14,filter:'brightness(.5)'},{scale:1,filter:'brightness(1)',ease:gentle,duration:1},0)
+  const ent=gsap.timeline({scrollTrigger:{start:0,end:460,scrub:.35}});
+  ent.fromTo('#shot',{rotateX:72,scale:.84,boxShadow:'0 10px 20px -10px rgba(16,24,45,.2)'},{rotateX:0,scale:1,boxShadow:'0 60px 140px -30px rgba(16,24,45,.5)',ease:lift,duration:1},0)
+     .fromTo('#shot video',{scale:1.14,filter:'brightness(.5)'},{scale:1,filter:'brightness(1)',ease:lift,duration:1},0)
      .fromTo('#floor',{opacity:.15,scaleX:.55},{opacity:1,scaleX:1,ease:gentle,duration:1},0);
   /* once it faces you, it leans a few degrees toward the pointer, with spring-like follow-through */
   if(matchMedia('(hover:hover)').matches){
