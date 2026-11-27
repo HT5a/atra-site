@@ -127,22 +127,19 @@ section{position:relative}
 
 /* 4 four answers (pinned camera) */
 #answers{}
+.lcol{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(24px,3vw,44px);align-items:center}
 .vwin{height:min(560px,72vh);overflow:hidden;position:relative;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
 .vrail{position:absolute;left:0;right:0;top:0}
-.vs{position:relative;height:190px;padding-left:64px;opacity:.28;transition:opacity .5s}
+.vs{position:relative;height:190px;opacity:.28;transition:opacity .5s}
 .vs.on{opacity:1}
 .vchev{height:84px;display:flex;align-items:center;justify-content:center;background:var(--c);clip-path:polygon(0 0,50% 16px,100% 0,100% calc(100% - 16px),50% 100%,0 calc(100% - 16px))}
 .vs:first-child .vchev{clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),50% 100%,0 calc(100% - 16px))}
 .vchev h3{color:#fff;margin:0;font-size:24px}
 .vs p{font-size:14px;line-height:1.5;color:var(--ink2);margin:8px 0 0 4px;opacity:0;transition:opacity .4s}
 .vs.on p{opacity:1}
-.vpin{position:absolute;left:0;top:12px;width:56px;height:56px;border-radius:50% 0 50% 50%;rotate:45deg;background:#fff;box-shadow:0 8px 22px rgba(16,24,45,.14);display:flex;align-items:center;justify-content:center}
-.vpin>*{rotate:-45deg}
-.vpin small{position:absolute;top:10px;font:700 9px var(--font);letter-spacing:.08em;color:var(--ink)}
-.vpin b{font:700 20px var(--font);color:var(--c);margin-top:12px}
 
 .pin{height:100vh;display:flex;align-items:center}
-.agrid{display:grid;grid-template-columns:250px minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(32px,5vw,72px);align-items:center;width:100%}
+.agrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:clamp(32px,5vw,72px);align-items:center;width:100%}
 .big{font:600 clamp(96px,11vw,160px)/1 var(--font);color:var(--blue);letter-spacing:-.06em;height:1em;overflow:hidden;margin:20px 0 18px;font-variant-numeric:tabular-nums}
 .big>span{display:block}
 #cam .term{border-radius:0;box-shadow:none}.big>span>span{display:block;height:1em}
@@ -213,6 +210,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 @media (max-width:900px){
+  .lcol{grid-template-columns:1fr}
   .vwin{height:auto;-webkit-mask:none;mask:none}.vrail{position:static}.vs{height:auto;margin-bottom:24px;opacity:1}.vs p{opacity:1}
   .nav a.t,.dots{display:none}
   .sgrid,.agrid,.hgrid,.tgrid,.fgrid{grid-template-columns:1fr}
@@ -266,7 +264,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></div></section>
 
 <section id="answers" data-name="Four answers"><div class="pin" id="pin"><div class="wrap" style="width:100%"><div class="agrid">
-  <div class="vwin" id="vwin"><div class="vrail" id="vrail"><div class="vs" style="--c:var(--cyan)"><div class="vpin"><small>STEP</small><b>01</b></div><div class="vchev"><h3>Find</h3></div><p>Atra watches your tools and surfaces the work and changes you'd otherwise miss.</p></div><div class="vs" style="--c:var(--blue)"><div class="vpin"><small>STEP</small><b>02</b></div><div class="vchev"><h3>Connect</h3></div><p>The PR, the ticket, the thread and the logs that belong together become one work.</p></div><div class="vs" style="--c:var(--violet)"><div class="vpin"><small>STEP</small><b>03</b></div><div class="vchev"><h3>Verify</h3></div><p>What's confirmed, what's still open and what needs your judgement stay clearly apart.</p></div></div></div>
+ <div class="lcol">
+  <div class="vwin" id="vwin"><div class="vrail" id="vrail"><div class="vs" style="--c:var(--cyan)"><div class="vchev"><h3>Find</h3></div><p>Atra watches your tools and surfaces the work and changes you'd otherwise miss.</p></div><div class="vs" style="--c:var(--blue)"><div class="vchev"><h3>Connect</h3></div><p>The PR, the ticket, the thread and the logs that belong together become one work.</p></div><div class="vs" style="--c:var(--violet)"><div class="vchev"><h3>Verify</h3></div><p>What's confirmed, what's still open and what needs your judgement stay clearly apart.</p></div></div></div>
   <div>
    <p class="label">One work, four answers</p>
    <div class="big" aria-hidden="true"><span id="bigcol"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span></span></div>
@@ -274,6 +273,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
    <p class="sdesc" id="sdesc">Facts from PRs, tickets and threads, each linked to its source.</p>
    <div class="prog" id="prog"><i class="on"><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
   </div>
+ </div>
   <div class="cam" id="cam"><div class="rig" id="rig"><img src="assets/app_hi.jpg" alt="Atra work view with Current State, Unresolved, Decision Point and Next Action"><i class="hl" id="hl"></i><i class="tap" id="tap"></i></div><div class="term" id="term"><img src="assets/agent.jpg" alt="Claude Code working through the handed-off context and reporting back"></div></div>
  </div></div></div></section>
 
