@@ -129,21 +129,20 @@ section{position:relative}
 #answers{}
 .vwin{height:min(560px,72vh);overflow:hidden;position:relative;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
 .vrail{position:absolute;left:0;right:0;top:0}
-.vs{position:relative;height:150px;padding-left:100px;opacity:.28;transition:opacity .5s}
+.vs{position:relative;height:190px;padding-left:64px;opacity:.28;transition:opacity .5s}
 .vs.on{opacity:1}
-.vchev{height:92px;display:flex;align-items:center;padding-left:28px;background:var(--c);clip-path:polygon(0 0,50% 16px,100% 0,100% calc(100% - 16px),50% 100%,0 calc(100% - 16px))}
+.vchev{height:84px;display:flex;align-items:center;padding-left:28px;background:var(--c);clip-path:polygon(0 0,50% 16px,100% 0,100% calc(100% - 16px),50% 100%,0 calc(100% - 16px))}
 .vs:first-child .vchev{clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),50% 100%,0 calc(100% - 16px))}
-.vchev h3{color:#fff;margin:0;font-size:clamp(24px,2.2vw,32px)}
-.vs p{font-size:16px;line-height:1.5;color:var(--ink2);margin:8px 0 0 4px;opacity:0;transition:opacity .4s}
+.vchev h3{color:#fff;margin:0;font-size:24px}
+.vs p{font-size:14px;line-height:1.5;color:var(--ink2);margin:8px 0 0 4px;opacity:0;transition:opacity .4s}
 .vs.on p{opacity:1}
-.vpin{position:absolute;left:0;top:8px;width:76px;height:76px;border-radius:50% 0 50% 50%;rotate:45deg;background:#fff;box-shadow:0 8px 22px rgba(16,24,45,.14);display:flex;align-items:center;justify-content:center}
+.vpin{position:absolute;left:0;top:12px;width:56px;height:56px;border-radius:50% 0 50% 50%;rotate:45deg;background:#fff;box-shadow:0 8px 22px rgba(16,24,45,.14);display:flex;align-items:center;justify-content:center}
 .vpin>*{rotate:-45deg}
-.vpin small{position:absolute;top:15px;font:700 11px var(--font);letter-spacing:.08em;color:var(--ink)}
-.vpin b{font:700 28px var(--font);color:var(--c);margin-top:14px}
-.vs:last-child .vpin b{color:var(--ink)}
+.vpin small{position:absolute;top:10px;font:700 9px var(--font);letter-spacing:.08em;color:var(--ink)}
+.vpin b{font:700 20px var(--font);color:var(--c);margin-top:12px}
 
 .pin{height:100vh;display:flex;align-items:center}
-.agrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:clamp(32px,5vw,72px);align-items:center;width:100%}
+.agrid{display:grid;grid-template-columns:250px minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(32px,5vw,72px);align-items:center;width:100%}
 .big{font:600 clamp(96px,11vw,160px)/1 var(--font);color:var(--blue);letter-spacing:-.06em;height:1em;overflow:hidden;margin:20px 0 18px;font-variant-numeric:tabular-nums}
 .big>span{display:block}
 #cam .term{border-radius:0;box-shadow:none}.big>span>span{display:block;height:1em}
@@ -267,8 +266,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></div></section>
 
 <section id="answers" data-name="Four answers"><div class="pin" id="pin"><div class="wrap" style="width:100%"><div class="agrid">
+  <div class="vwin" id="vwin"><div class="vrail" id="vrail"><div class="vs" style="--c:var(--cyan)"><div class="vpin"><small>STEP</small><b>01</b></div><div class="vchev"><h3>Find</h3></div><p>Atra watches your tools and surfaces the work and changes you'd otherwise miss.</p></div><div class="vs" style="--c:var(--blue)"><div class="vpin"><small>STEP</small><b>02</b></div><div class="vchev"><h3>Connect</h3></div><p>The PR, the ticket, the thread and the logs that belong together become one work.</p></div><div class="vs" style="--c:var(--violet)"><div class="vpin"><small>STEP</small><b>03</b></div><div class="vchev"><h3>Verify</h3></div><p>What's confirmed, what's still open and what needs your judgement stay clearly apart.</p></div></div></div>
   <div>
-   <div class="vwin" id="vwin"><div class="vrail" id="vrail"><div class="vs" style="--c:var(--cyan)"><div class="vpin"><small>STEP</small><b>01</b></div><div class="vchev"><h3>What's true</h3></div><p>Facts from PRs, tickets and threads, each linked to its source.</p></div><div class="vs" style="--c:var(--blue)"><div class="vpin"><small>STEP</small><b>02</b></div><div class="vchev"><h3>What's unknown</h3></div><p>What isn't verified yet stays visible, so nothing gets assumed.</p></div><div class="vs" style="--c:var(--indigo)"><div class="vpin"><small>STEP</small><b>03</b></div><div class="vchev"><h3>What to decide</h3></div><p>The call that needs you, and why it matters now.</p></div><div class="vs" style="--c:var(--violet)"><div class="vpin"><small>STEP</small><b>04</b></div><div class="vchev"><h3>What's next</h3></div><p>A ready step, or one click to hand it to your agent.</p></div><div class="vs" style="--c:var(--ink)"><div class="vpin"><small>STEP</small><b>05</b></div><div class="vchev"><h3>Review</h3></div><p>Findings come back to the work for you to confirm.</p></div></div></div>
+   <p class="label">One work, four answers</p>
+   <div class="big" aria-hidden="true"><span id="bigcol"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span></span></div>
+   <h2 class="stitle" id="stitle">What's true</h2>
+   <p class="sdesc" id="sdesc">Facts from PRs, tickets and threads, each linked to its source.</p>
+   <div class="prog" id="prog"><i class="on"><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
   </div>
   <div class="cam" id="cam"><div class="rig" id="rig"><img src="assets/app_hi.jpg" alt="Atra work view with Current State, Unresolved, Decision Point and Next Action"><i class="hl" id="hl"></i><i class="tap" id="tap"></i></div><div class="term" id="term"><img src="assets/agent.jpg" alt="Claude Code working through the handed-off context and reporting back"></div></div>
  </div></div></div></section>
@@ -371,11 +375,12 @@ function camTo(k,instant){if(k===camK)return;const from=camK;camK=k;
   const [rx,ry,rw,rh]=R[k];gsap.set(hl,{opacity:0,left:(rx-6)/IW*100+'%',top:(ry-4)/IH*100+'%',width:(rw+12)/IW*100+'%',height:(rh+8)/IH*100+'%'});
   gsap.to(hl,{opacity:1,duration:.35,delay:instant||reduce?0:.6});}
 const steps=[["What's true","Facts from PRs, tickets and threads, each linked to its source."],["What's unknown","What isn't verified yet stays visible, so nothing gets assumed."],["What to decide","The call that needs you, and why it matters now."],["What's next","A ready step, or one click to hand it to your agent."],["Review","Findings come back to the work for you to confirm."]];
-const vs=[...document.querySelectorAll('#vrail .vs')];
+const bars=[...document.querySelectorAll('#prog i')];const vs=[...document.querySelectorAll('#vrail .vs')];const PH=[0,0,1,1,2];
 let stepK=-2;
 function setStep(k){if(k===stepK)return;stepK=k;const j=Math.max(0,k);
-  const W=$('vwin').clientHeight;if(desktop)gsap.to('#vrail',{y:W/2-75-150*j,duration:reduce?0:.8,ease:'expo.out',overwrite:true});
-  vs.forEach((b,i)=>b.classList.toggle('on',i===j));
+  gsap.to('#bigcol',{yPercent:-20*j,duration:reduce?0:.6,ease:'expo.out',overwrite:true});
+  const ph=PH[j],W=$('vwin').clientHeight;if(desktop)gsap.to('#vrail',{y:W/2-95-190*ph,duration:reduce?0:.8,ease:'expo.out',overwrite:true});
+  bars.forEach((b,i)=>b.classList.toggle('on',i<=j));$('stitle').textContent=steps[j][0];$('sdesc').textContent=steps[j][1];vs.forEach((b,i)=>b.classList.toggle('on',i===ph));
   const tap=$('tap'),d=reduce?0:1;gsap.killTweensOf(['#term',tap]);
   if(k===4){gsap.to(hl,{opacity:0,duration:.2});gsap.to('#term',{opacity:1,y:0,scale:1,duration:.8*d,ease:'expo.out'});return;}
   gsap.to('#term',{opacity:0,y:40,scale:.96,duration:.4*d});if(camK===3&&k===3)gsap.to(hl,{opacity:1,duration:.3});
