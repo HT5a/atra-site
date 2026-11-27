@@ -344,22 +344,23 @@ if(!reduce)ScrollTrigger.batch('.rv:not(#lead):not(#heroact):not(#shot)',{start:
 
 /* Figma-style spring easing: the same damped-spring physics as Figma's "Gentle" (stiffness 100, damping 15, mass 1)
    and "Bouncy" (stiffness 600, damping 15) presets, turned into an ease over the time the spring takes to settle. */
-function spring(k,c,m=1){const w0=Math.sqrt(k/m),z=c/(2*Math.sqrt(k*m)),wd=w0*Math.sqrt(1-z*z),T=6.9/(z*w0);
-  return p=>{if(p>=1)return 1;const t=p*T;return 1-Math.exp(-z*w0*t)*(Math.cos(wd*t)+(z*w0/wd)*Math.sin(wd*t));};}
-const gentle=spring(100,15),snap=spring(260,20);
-/* slow-fast-settle: the first quarter of the scroll barely lifts it (hold), then it snaps upright on a spring and lands with a small overshoot */
-const lift=p=>{const a=.28,h=.12;return p<a?h*Math.pow(p/a,2.2):h+(1-h)*snap((p-a)/(1-a));};
+/* damped spring as an ease: z = damping ratio, normalised so it has settled (to 0.1%) at the end of the tween.
+   z 0.72 gives a soft rise with one small overshoot (about 4% of the travel), like Figma's "Gentle" description. */
+function springZ(z){const w0=6.9/z,wd=w0*Math.sqrt(1-z*z);return p=>p>=1?1:1-Math.exp(-z*w0*p)*(Math.cos(wd*p)+(z*w0/wd)*Math.sin(wd*p));}
+const gentle=springZ(.9),sp=springZ(.72),stand=p=>sp(Math.pow(p,1.7)); /* ease-in on time: starts from rest, accelerates, then the spring lands it */
 /* hero screen: lies almost flat, then stands up as you scroll, overshoots a touch and settles like a spring */
 if(!reduce){
   /* time-based, not scrubbed: the motion is the same however fast you scroll. A small scroll starts it; going back to the top lays it down again. */
   const FROM={rotateX:72,scale:.84,boxShadow:'0 10px 20px -10px rgba(16,24,45,.2)'},VFROM={scale:1.14,filter:'brightness(.5)'},FFROM={opacity:.15,scaleX:.55};
   const ent=gsap.timeline({paused:true});
-  ent.fromTo('#shot',FROM,{rotateX:0,scale:1,boxShadow:'0 60px 140px -30px rgba(16,24,45,.5)',ease:lift,duration:1.5},0)
-     .fromTo('#shot video',VFROM,{scale:1,filter:'brightness(1)',ease:lift,duration:1.5},0)
-     .fromTo('#floor',FFROM,{opacity:1,scaleX:1,ease:gentle,duration:1.5},0);
+  /* rotation carries the spring; size, zoom, light and shadow follow on a plain ease-out so nothing pulses */
+  ent.fromTo('#shot',{rotateX:FROM.rotateX},{rotateX:0,ease:stand,duration:1.9},0)
+     .fromTo('#shot',{scale:FROM.scale,boxShadow:FROM.boxShadow},{scale:1,boxShadow:'0 60px 140px -30px rgba(16,24,45,.5)',ease:'expo.out',duration:1.3},.08)
+     .fromTo('#shot video',VFROM,{scale:1,filter:'brightness(1)',ease:'expo.out',duration:1.4},.12)
+     .fromTo('#floor',FFROM,{opacity:1,scaleX:1,ease:'expo.out',duration:1.3},.08);
   let up=false,backTw=[];
   ScrollTrigger.create({start:40,end:'max',
-    onEnter:()=>{if(up)return;up=true;backTw.forEach(t=>t.kill());backTw=[];/* continue from the current angle so a quick down-up-down never jumps */const f=(72-gsap.getProperty('#shot','rotateX'))/72;let p0=0;while(p0<.6&&lift(p0)<f)p0+=.005;ent.progress(p0).play();},
+    onEnter:()=>{if(up)return;up=true;backTw.forEach(t=>t.kill());backTw=[];/* continue from the current angle so a quick down-up-down never jumps */const f=(72-gsap.getProperty('#shot','rotateX'))/72;let p0=0;while(p0<.6&&stand(p0*1)<f)p0+=.005;ent.progress(p0).play();},
     onLeaveBack:()=>{if(!up)return;up=false;ent.pause();const d=.7,e='power3.inOut';
       backTw=[gsap.to('#shot',{...FROM,duration:d,ease:e}),gsap.to('#shot video',{...VFROM,duration:d,ease:e}),gsap.to('#floor',{...FFROM,duration:d,ease:e})];}});
   if(scrollY>40){up=true;ent.progress(1);}
