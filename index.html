@@ -132,12 +132,14 @@ section{position:relative}
 .lcol>div:last-child .big{font-size:min(clamp(96px,11vw,160px),60cqw)}
 .lcol>div:last-child .stitle{font-size:min(clamp(34px,3.4vw,50px),11cqw)}
 @media (min-width:1200px){.lcol>div:last-child .label{white-space:nowrap}}
-.lcol{display:grid;grid-template-columns:128px minmax(0,1fr);gap:28px;align-items:center}
-.vwin{height:min(420px,60vh);overflow:hidden;position:relative;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
-.vrail{position:absolute;left:0;right:0;top:0}
-.vs{position:relative;height:74px;opacity:.28;transition:opacity .5s}
+.lcol{display:grid;grid-template-columns:128px minmax(0,1fr);gap:28px;align-items:stretch}
+/* the three arrows fill the full height of the text beside them (label to progress bar) */
+.vwin{position:relative}
+.vrail{height:100%;display:flex;flex-direction:column}
+.vs{position:relative;flex:1;min-height:0;opacity:.28;transition:opacity .5s}
+.vs+.vs{margin-top:-10px}
 .vs.on{opacity:1}
-.vchev{height:84px;display:flex;align-items:center;justify-content:center;background:var(--c);clip-path:polygon(0 0,50% 16px,100% 0,100% calc(100% - 16px),50% 100%,0 calc(100% - 16px))}
+.vchev{height:100%;display:flex;align-items:center;justify-content:center;background:var(--c);clip-path:polygon(0 0,50% 16px,100% 0,100% calc(100% - 16px),50% 100%,0 calc(100% - 16px))}
 .vs:first-child .vchev{clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),50% 100%,0 calc(100% - 16px))}
 .vchev h3{color:#fff;margin:0;font-size:20px}
 
@@ -214,7 +216,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 @media (max-width:900px){
   .lcol{grid-template-columns:1fr}
-  .vwin{height:auto;-webkit-mask:none;mask:none}.vrail{position:static}.vs{height:74px;opacity:1}.vs p{opacity:1}
+  .vwin{height:auto;-webkit-mask:none;mask:none}.vs{flex:none;height:84px;opacity:1}.vs p{opacity:1}
   .nav a.t,.dots{display:none}
   .sgrid,.agrid,.hgrid,.tgrid,.fgrid{grid-template-columns:1fr}
   .how3{grid-template-columns:1fr;gap:70px}.chev{margin-right:0}
@@ -412,7 +414,7 @@ const bars=[...document.querySelectorAll('#prog i')];const vs=[...document.query
 let stepK=-2;
 function setStep(k){if(k===stepK)return;stepK=k;const j=Math.max(0,k);
   gsap.to('#bigcol',{yPercent:-20*j,duration:reduce?0:.6,ease:'expo.out',overwrite:true});
-  const ph=PH[j],W=$('vwin').clientHeight;if(desktop)gsap.to('#vrail',{y:W/2-42-74*ph,duration:reduce?0:.8,ease:'expo.out',overwrite:true});
+  const ph=PH[j];
   bars.forEach((b,i)=>b.classList.toggle('on',i<=j));$('stitle').textContent=steps[j][0];$('sdesc').textContent=steps[j][1];vs.forEach((b,i)=>b.classList.toggle('on',i===ph));
   const tap=$('tap'),d=reduce?0:1;gsap.killTweensOf(['#term',tap]);
   if(k===4){gsap.to(hl,{opacity:0,duration:.2});gsap.to('#term',{opacity:1,y:0,scale:1,duration:.8*d,ease:'expo.out'});return;}
@@ -426,7 +428,6 @@ if(desktop)ScrollTrigger.create({trigger:'#answers',start:'top top',end:'+=320%'
 else setStep(0);
 addEventListener('resize',()=>{const k=camK;camK=null;camTo(k,true);});
 gsap.set(rig,pose(-1));
-if(desktop)gsap.set('#vrail',{y:$('vwin').clientHeight/2-42});
 
 /* agent screen + video open up as they enter */
 if(!reduce){
